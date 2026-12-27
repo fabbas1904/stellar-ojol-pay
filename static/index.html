@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jakarta Midnight — Ojol Pay Agent (Stellar Testnet)</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#0b1020; color:#e8ecf8;
+         margin:0; padding:2rem; }
+  .card { max-width:640px; margin:auto; background:#141b33; border-radius:16px;
+          padding:1.5rem 2rem; box-shadow:0 8px 32px rgba(0,0,0,.4); }
+  h1 { font-size:1.4rem; margin:.2rem 0; }
+  .sub { color:#9fb0d8; margin-bottom:1.2rem; }
+  label { display:block; margin:.7rem 0 .25rem; color:#c6d2f2; }
+  input[type=number] { width:100%; padding:.55rem; border-radius:8px;
+    border:1px solid #2c3a66; background:#0e1530; color:#fff; box-sizing:border-box; }
+  button { margin:1rem .5rem 0 0; padding:.65rem 1.3rem; border:0; border-radius:8px;
+    background:#ffd34d; color:#1a1400; font-weight:600; cursor:pointer; }
+  button.secondary { background:#2c3a66; color:#e8ecf8; }
+  pre { background:#0e1530; padding:1rem; border-radius:8px; overflow:auto;
+        font-size:.82rem; white-space:pre-wrap; }
+  a { color:#ffd34d; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>🛵 Jakarta Midnight — Ojol Pay Agent</h1>
+  <div class="sub">Night-shift ride fare + tip, split and settled on
+    <strong>Stellar testnet</strong> in one transaction. Testnet XLM only —
+    no real funds.</div>
+  <form id="f">
+    <label>Distance (km) <input type="number" name="km" step="0.1" value="6.5"></label>
+    <label>Hour (0–23, night shift 23:00–05:00)
+      <input type="number" name="hour" min="0" max="23" value="23"></label>
+    <label>Tip (IDR) <input type="number" name="tip" step="500" value="5000"></label>
+    <label><input type="checkbox" name="rain" checked> Raining (+15%)</label>
+    <button type="button" class="secondary" onclick="go('/quote')">Get quote</button>
+    <button type="button" onclick="go('/pay')">Pay on testnet</button>
+  </form>
+  <pre id="out">Quote or pay to see the breakdown and on-chain receipt.</pre>
+</div>
+<script>
+async function go(path) {
+  const out = document.getElementById('out');
+  out.textContent = 'Working…';
+  const body = new URLSearchParams(new FormData(document.getElementById('f')));
+  const res = await fetch(path, {method:'POST', body});
+  const data = await res.json();
+  out.textContent = JSON.stringify(data, null, 2);
+  const url = data.receipt && data.receipt.explorer_url;
+  if (url) out.innerHTML += '\n\n<a href="' + url + '" target="_blank">View tx on stellar.expert (testnet)</a>';
+}
+</script>
+</body>
+</html>

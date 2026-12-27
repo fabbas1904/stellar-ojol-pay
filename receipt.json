@@ -1,0 +1,28 @@
+{
+  "network": "stellar-testnet",
+  "order_id": "JM-1798359892",
+  "tx_hash": "41863075dfb4bf5e5657451a7955ea1d6002570ef0f75b8115dc14b24c190078",
+  "ledger": 6467263,
+  "explorer_url": "https://stellar.expert/explorer/testnet/tx/41863075dfb4bf5e5657451a7955ea1d6002570ef0f75b8115dc14b24c190078",
+  "passenger": "GB6GCXCEJLGUROT6ZIOGJ63XJFKMXEEGY4O64IXLX3O4LCIU3LG5VHJI",
+  "driver": "GDWXRZWINW5P6U57LBJRSNCOQFX3JJZ2S2GX6IT6TGGEUIMVXUOQCLN4",
+  "platform": "GBEE52ERRP4SOJZB3FUT5GPO4V4S5M2S4VY6GLWOVTRYBTGBNNW47SJS",
+  "quote": {
+    "distance_km": "6.5",
+    "hour": 23,
+    "raining": true,
+    "base_idr": "9000",
+    "distance_idr": "16250",
+    "night_surcharge_idr": "5050",
+    "rain_surcharge_idr": "3787.5",
+    "fare_idr": "34087.5",
+    "tip_idr": "5000",
+    "gross_idr": "39087.5",
+    "platform_fee_idr": "3408.75",
+    "driver_idr": "35678.75",
+    "idr_per_xlm": "5000",
+    "gross_xlm": "7.8175000",
+    "platform_fee_xlm": "0.6817500",
+    "driver_xlm": "7.1357500"
+  }
+}
