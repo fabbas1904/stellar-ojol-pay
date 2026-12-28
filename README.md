@@ -40,6 +40,20 @@ via Friendbot. Secrets come from environment variables or a local
 `.secrets.json` file with mode `0600` that is git-ignored; they are never
 printed or included in receipts.
 
+## Fare model rationale
+
+The numbers mirror the *Jakarta Midnight* game economy and typical Jakarta
+ojol pricing bands, simplified for a readable demo: base fare IDR 9,000
+covers pickup/dispatch, IDR 2,500/km prices distance, and the IDR 12,000
+minimum keeps very short trips worth taking. The +20% night surcharge
+(23:00-05:00) compensates the thinner driver supply and harder hours of
+the night shift; +15% in rain reflects slower, riskier wet-road trips and
+the demand spike when it rains in Jakarta. The platform takes 10% of the
+fare only - the tip is never taxed and goes 100% to the driver, because a
+tip is a passenger-to-driver signal, not platform revenue. Surcharges are
+additive on the subtotal (not compounded) so a passenger can verify the
+quote by hand.
+
 ## Proof it runs on Stellar testnet
 
 Demo order: 6.5 km, 23:00 night shift, raining, IDR 5,000 tip →
@@ -56,7 +70,7 @@ fare IDR 34,087.5, gross IDR 39,087.5 = **7.8175 XLM**
 Verify it yourself:
 
 ```bash
-python src/cli.py receipt 41863075dfb4bf5e5657451a7955ea1d6002570ef0f75b8115dc14b24c190078
+.venv/bin/python src/cli.py receipt 41863075dfb4bf5e5657451a7955ea1d6002570ef0f75b8115dc14b24c190078
 ```
 
 ## How to run
@@ -64,8 +78,8 @@ python src/cli.py receipt 41863075dfb4bf5e5657451a7955ea1d6002570ef0f75b8115dc14
 Requires Python 3.10+. One dependency: the official `stellar-sdk`.
 
 ```bash
-git clone <this-repo>
-cd stellar-hacks-ojol
+git clone https://github.com/fabbas1904/stellar-ojol-pay.git
+cd stellar-ojol-pay
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 
